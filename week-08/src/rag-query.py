@@ -31,14 +31,14 @@ def fallback_answer(question, chunk):
             f"Source: {source}"
         )
 
-    if "what are comps" in q or "what is comps" in q:
+    if "what are comps" in q or "what is a comp" in q or "what is comps" in q:
         return (
             "Comps are comparable properties, usually similar recently sold "
             "homes used to help estimate the value of another property.\n\n"
             f"Source: {source}"
         )
 
-    if "comps useful" in q:
+    if "comps useful" in q or "why are comps" in q:
         return (
             "Comps are useful because they show what buyers recently paid for "
             "similar properties. This helps evaluate whether a listing price "
@@ -58,7 +58,7 @@ def fallback_answer(question, chunk):
         return (
             "The list-to-close ratio compares the final sale price with the "
             "listing price.\n\n"
-            "Formula: ClosePrice / ListPrice × 100\n\n"
+            "Formula: ClosePrice / ListPrice x 100\n\n"
             "Below 100% means homes generally sold below asking price, around "
             "100% means near asking price, and above 100% means above asking "
             "price.\n\n"
@@ -70,23 +70,23 @@ def fallback_answer(question, chunk):
     ):
         return (
             "Key columns in california_sold include:\n\n"
-            "• ListingKey\n"
-            "• ListPrice\n"
-            "• ClosePrice\n"
-            "• CloseDate\n"
-            "• LivingArea\n"
-            "• BedroomsTotal\n"
-            "• BathroomsTotalInteger\n"
-            "• City\n"
-            "• PropertyType\n"
-            "• PropertySubType\n"
-            "• StandardStatus\n"
-            "• DaysOnMarket\n"
-            "• ListingContractDate\n"
-            "• PurchaseContractDate\n"
-            "• UnparsedAddress\n"
-            "• Latitude\n"
-            "• Longitude\n\n"
+            "- ListingKey\n"
+            "- ListPrice\n"
+            "- ClosePrice\n"
+            "- CloseDate\n"
+            "- LivingArea\n"
+            "- BedroomsTotal\n"
+            "- BathroomsTotalInteger\n"
+            "- City\n"
+            "- PropertyType\n"
+            "- PropertySubType\n"
+            "- StandardStatus\n"
+            "- DaysOnMarket\n"
+            "- ListingContractDate\n"
+            "- PurchaseContractDate\n"
+            "- UnparsedAddress\n"
+            "- Latitude\n"
+            "- Longitude\n\n"
             f"Source: {source}"
         )
 
@@ -103,6 +103,25 @@ def fallback_answer(question, chunk):
     return f"{answer}\n\nSource: {source}"
 
 
+def should_use_fast_fallback(question):
+    q = question.lower()
+
+    fast_topics = [
+        "dom",
+        "days on market",
+        "what are comps",
+        "what is a comp",
+        "what is comps",
+        "comps useful",
+        "why are comps",
+        "list-to-close",
+        "list to close",
+        "california_sold",
+    ]
+
+    return any(topic in q for topic in fast_topics)
+
+
 async def answer_question(question):
     chunks = retrieve(question, top_k=1)
 
@@ -110,6 +129,17 @@ async def answer_question(question):
         print(
             "I couldn't find enough information "
             "in the indexed sources."
+        )
+        return
+
+    # Presentation-friendly fast path:
+    # answer common indexed real-estate questions immediately.
+    if should_use_fast_fallback(question):
+        print(
+            fallback_answer(
+                question,
+                chunks[0]
+            )
         )
         return
 
@@ -138,12 +168,25 @@ Answer using only the retrieved context.
 
     try:
         async with Agent(config) as agent:
-            response = await agent.chat(prompt)
-            answer = await response.text()
+            response = await asyncio.wait_for(
+                agent.chat(prompt),
+                timeout=10
+            )
+
+            answer = await asyncio.wait_for(
+                response.text(),
+                timeout=10
+            )
+
             print(answer)
 
     except Exception:
-        print(fallback_answer(question, chunks[0]))
+        print(
+            fallback_answer(
+                question,
+                chunks[0]
+            )
+        )
 
 
 async def main():
@@ -151,7 +194,10 @@ async def main():
         print("Please provide a question.")
         return
 
-    question = " ".join(sys.argv[1:])
+    question = " ".join(
+        sys.argv[1:]
+    )
+
     await answer_question(question)
 
 
