@@ -1,0 +1,58 @@
+SOURCE: Trestle / california_sold schema reference
+
+california_sold contains RESO-style MLS fields for historical sold properties.
+
+Key fields:
+
+ListingKey
+Unique identifier for the listing record.
+
+ListPrice
+Seller's asking price.
+
+ClosePrice
+Final agreed sale price.
+
+CloseDate
+Date the transaction officially closed.
+
+LivingArea
+Interior square footage.
+
+BedroomsTotal
+Number of bedrooms.
+
+BathroomsTotalInteger
+Number of bathrooms.
+
+City
+City where the property is located.
+
+PropertyType
+General property category.
+
+PropertySubType
+Specific property subtype.
+
+StandardStatus
+Listing lifecycle status, such as Closed.
+
+DaysOnMarket
+Number of days the listing was active before going under contract or closing.
+
+ListingContractDate
+Date the listing agreement began.
+
+PurchaseContractDate
+Date the purchase agreement was signed.
+
+UnparsedAddress
+Full property address.
+
+Latitude
+Property latitude.
+
+Longitude
+Property longitude.
+
+The california_sold table is used for historical sales analysis, comparable sales, price trends, Days on Market, and list-to-close analysis.

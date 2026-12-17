@@ -1,0 +1,56 @@
+SOURCE: Week 5 Market Analytics Summary
+
+The Week 5 market analytics agent uses california_sold historical sales data together with active inventory from rets_property.
+
+Supported market metrics include:
+- Average close price
+- Median close price
+- Price per square foot
+- Days on market
+- List-to-close price ratio
+- Active inventory comparison
+- Month-over-month analysis
+- Year-over-year analysis
+
+Price per square foot is calculated as:
+
+ClosePrice / LivingArea
+
+The list-to-close ratio is calculated as:
+
+ClosePrice / ListPrice * 100
+
+Interpretation:
+- Below 100%: homes generally sold below asking price
+- Around 100%: homes generally sold near asking price
+- Above 100%: homes generally sold above asking price
+
+Current inventory is calculated from rets_property.
+
+Recent sold volume is calculated from california_sold using sales from the previous 90 days.
+
+The inventory-to-recent-sales ratio is:
+
+Active Listings / Recent Sales
+
+The buyer-versus-seller interpretation uses list-to-close ratio and average days on market as market indicators.
+
+Example Irvine market snapshot:
+- Median sold price: $1,250,000
+- Average price per square foot: $765
+- Average days on market: 42.2
+- List-to-close ratio: 98.1%
+- Recent price trend: falling by 10.2%
+- Active listings: 363
+- Sold in last 90 days: 126
+- Inventory-to-recent-sales ratio: 2.88
+- Market interpretation: relatively balanced
+
+Example month-over-month Irvine market change:
+- 2026-08 to 2026-09
+- Average price: -12.4%
+- Price per square foot: -4.1%
+- Days on market: +27.8%
+- Sales volume: -40.8%
+
+If there is not enough historical data for a year-over-year comparison, the system should return an insufficient-data response instead of inventing a result.

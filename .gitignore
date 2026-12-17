@@ -1,3 +1,6 @@
 node_modules/
 .env
 *.envweek-06/data/listing-embeddings.json
+week-08/.venv/
+__pycache__/
+*.pyc

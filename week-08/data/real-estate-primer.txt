@@ -1,0 +1,51 @@
+SOURCE: Real Estate Data Analyst Primer
+
+Days on Market (DOM)
+
+Days on Market measures how long a property has been listed before going under contract or selling.
+
+DOM is an important demand indicator:
+- Low DOM can signal strong buyer demand and a competitive market.
+- High DOM can signal softer demand, overpricing, condition problems, or lower buyer interest.
+
+DOM is typically calculated from ListingContractDate to Pending or CloseDate, depending on the MLS platform.
+
+Typical interpretation:
+- 1–7 days: extremely competitive
+- 8–30 days: healthy demand
+- 31–60 days: moderate demand
+- 60+ days: weaker demand or possible overpricing
+
+Comparables (Comps)
+
+Comparable properties are similar recently sold properties used to help evaluate the value of another property.
+
+Comps are useful because recent sold prices show what buyers actually paid in the market, rather than only what sellers asked.
+
+List Price and Close Price
+
+ListPrice represents the seller's asking price.
+
+ClosePrice represents the final agreed sale price.
+
+The ratio between ClosePrice and ListPrice is commonly used as a market indicator.
+
+A ratio above 100% means properties are selling above asking price and can indicate a competitive seller's market.
+
+A ratio below 100% means properties are selling below asking price and can indicate buyer leverage or an overpriced listing.
+
+MLS Fields
+
+ClosePrice: final agreed sale price.
+
+ListPrice: seller's asking price.
+
+CloseDate: date the transaction officially closed.
+
+LivingArea: interior square footage.
+
+BedroomsTotal: number of bedrooms.
+
+ListingContractDate: date the property listing agreement began.
+
+StandardStatus: current lifecycle status of the listing, such as Active, Pending, or Closed.
