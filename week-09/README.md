@@ -92,7 +92,7 @@ Email Draft Agent
 
 &#x20;   v
 
-Session Memory
+## Session Memory
 
 &#x20;   |
 
@@ -102,7 +102,7 @@ Final Response
 
 
 
-Agent Registry
+## Agent Registry
 
 Week 9 coordinates five specialized agents.
 
@@ -280,7 +280,7 @@ The email agent uses:
 
 If market context has not already been generated, the email agent automatically calls the market stats system before drafting the email.
 
-Intent Classification
+## Intent Classification
 
 The Week 9 intent classifier supports:
 
@@ -320,7 +320,7 @@ Why does high DOM matter when evaluating a listing?	knowledge
 
 Draft an email summarizing the first property and the San Diego market conditions.	email
 
-Mixed-Intent Orchestration
+## Mixed-Intent Orchestration
 
 Week 9 can recognize when a single query requires more than one agent.
 
@@ -362,7 +362,7 @@ MARKET UPDATE
 
 This demonstrates true multi-agent orchestration rather than a single-agent chatbot.
 
-Session Memory
+## Session Memory
 
 The orchestrator preserves context across conversation turns.
 
@@ -406,7 +406,7 @@ The user does not need to repeat:
 
 Session context is also reused for market analysis and email drafting.
 
-Demo
+# Demo
 
 Demo 1 â€” Property Search and Market Analysis
 
@@ -532,7 +532,7 @@ The email agent combines property information stored in session memory with the 
 
 
 
-Full Presentation Flow
+## Full Presentation Flow
 
 The complete Week 9 demo can be run using the following conversation:
 
@@ -582,7 +582,7 @@ Mixed-Intent Routing
 
 &#x20;       â†“
 
-Session Memory
+## Session Memory
 
 &#x20;       â†“
 
@@ -602,7 +602,7 @@ Email Drafting
 
 
 
-CLI
+## CLI
 
 Run the Week 9 assistant with:
 
@@ -636,7 +636,7 @@ exit
 
 
 
-Testing
+## Testing
 
 Intent Classifier Test
 
@@ -710,7 +710,7 @@ RESULT: 6/6 tests passed
 
 
 
-Project Structure
+## Project Structure
 
 week-09/
 
@@ -756,7 +756,7 @@ week-09/
 
 
 
-Week 9 Result
+## Week 9 Result
 
 Week 9 successfully implements a multi-agent orchestration layer for the IDX Exchange real-estate assistant.
 
@@ -811,3 +811,4 @@ The result is a single coordinated assistant that combines functionality develop
 ### Demo 5 - RAG Knowledge and Email Drafting
 
 ![Week 9 Demo 5](images/demo-5.png)
+
